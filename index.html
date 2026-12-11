@@ -45,6 +45,25 @@ nav a {
   color: white;
   padding: 90px 6%;
 }
+.hero-photo {
+    float: right;
+    width: 260px;
+    max-width: 30%;
+    margin: 0 0 25px 40px;
+    border: 3px solid var(--gold);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 768px) {
+    .hero-photo {
+        float: none;
+        display: block;
+        width: 200px;
+        max-width: 80%;
+        margin: 0 auto 25px;
+    }
+}
 .hero h1 {
   font-size: clamp(36px, 6vw, 64px);
   margin: 10px 0;
@@ -164,6 +183,8 @@ footer small {
 </nav>
 
 <header class="hero">
+  <img src="IMG_8728%204.jpg" alt="O’Livia K. Garrett" class="hero-photo">
+
   <div class="eyebrow">
     TECHNOLOGY • LEADERSHIP • INNOVATION
   </div>
