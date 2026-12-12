@@ -4,7 +4,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O’Livia K. Garrett | Technology Leadership</title>
+<title>O’Livia K. Garrett | Technology Leadership</title><!-- Google Analytics with visitor consent -->
+<script>
+(function () {
+    const measurementID = "G-C19J6MMMB7";
+    const consentKey = "portfolio-analytics-consent";
+    let started = false;
+
+    function startAnalytics() {
+        if (started) return;
+        started = true;
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+            window.dataLayer.push(arguments);
+        };
+
+        gtag("js", new Date());
+        gtag("config", measurementID, {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
+        });
+
+        const script = document.createElement("script");
+        script.async = true;
+        script.src =
+            "https://www.googletagmanager.com/gtag/js?id=" +
+            measurementID;
+        document.head.appendChild(script);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const banner = document.createElement("div");
+
+        banner.style.cssText =
+            "position:fixed;bottom:16px;left:16px;right:16px;" +
+            "max-width:650px;margin:auto;background:#14283e;" +
+            "color:white;padding:20px;border:1px solid #c4a574;" +
+            "border-radius:10px;z-index:9999;font-size:14px;" +
+            "box-shadow:0 4px 20px rgba(0,0,0,.2);";
+
+        banner.setAttribute("aria-label", "Analytics preferences");
+
+        banner.innerHTML = `
+            <strong>Website Analytics</strong>
+            <p>
+                This portfolio uses optional Google Analytics
+                to understand website traffic and improve
+                the visitor experience.
+            </p>
+            <button id="analyticsAccept" style="
+                background:#c4a574;color:#14283e;
+                border:0;padding:10px 18px;border-radius:5px;
+                cursor:pointer;font-weight:bold;">
+                Accept
+            </button>
+            <button id="analyticsDecline" style="
+                background:transparent;color:white;
+                border:1px solid #c4a574;padding:10px 18px;
+                border-radius:5px;cursor:pointer;">
+                Decline
+            </button>
+            <p>
+                <a href="https://policies.google.com/privacy"
+                   target="_blank" rel="noopener noreferrer"
+                   style="color:#e4bd72;">
+                    Google Privacy Policy
+                </a>
+            </p>
+        `;
+
+        document.body.appendChild(banner);
+        banner.hidden = true;
+
+        const preference = document.createElement("button");
+        preference.textContent = "Analytics Preferences";
+        preference.style.cssText =
+            "display:block;margin:15px auto;background:transparent;" +
+            "color:inherit;border:1px solid #c4a574;" +
+            "padding:8px 12px;border-radius:5px;cursor:pointer;";
+
+        const footer = document.querySelector("footer");
+        (footer || document.body).appendChild(preference);
+
+        preference.onclick = function () {
+            banner.hidden = false;
+        };
+
+        document.getElementById("analyticsAccept").onclick =
+            function () {
+                localStorage.setItem(consentKey, "accepted");
+                window["ga-disable-" + measurementID] = false;
+                startAnalytics();
+                banner.hidden = true;
+            };
+
+        document.getElementById("analyticsDecline").onclick =
+            function () {
+                localStorage.setItem(consentKey, "declined");
+                window["ga-disable-" + measurementID] = true;
+
+                document.cookie.split(";").forEach(function (cookie) {
+                    const name = cookie.split("=")[0].trim();
+                    if (name === "_ga" || name.startsWith("_ga_")) {
+                        document.cookie = name +
+                            "=; Max-Age=0; path=/";
+                        document.cookie = name +
+                            "=; Max-Age=0; path=/; domain=" +
+                            location.hostname;
+                    }
+                });
+
+                banner.hidden = true;
+            };
+
+        const consent = localStorage.getItem(consentKey);
+
+        if (consent === "accepted") {
+            startAnalytics();
+        } else if (consent !== "declined") {
+            banner.hidden = false;
+        }
+    });
+})();
+</script>
+
 <style>
 :root {
   --navy: #14283e;
