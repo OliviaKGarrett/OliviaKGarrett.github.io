@@ -168,6 +168,23 @@ footer a {
 footer small {
   color: #b9c9da;
 }
+  /* Featured Projects Layout */
+#projects .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+#projects .card {
+    height: 100%;
+}
+
+@media (max-width: 768px) {
+    #projects .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 </style>
 </head>
 <body>
